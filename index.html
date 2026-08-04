@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Ate Shan 💗</title>
 
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#fff);
+font-family:Arial;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px #aaa;
+width:80%;
+max-width:450px;
+animation:pop 1s;
+}
+
+h1{
+color:#ff4f91;
+}
+
+#text{
+color:#555;
+font-size:17px;
+line-height:1.6;
+}
+
+button{
+border:0;
+background:#ff4f91;
+color:white;
+padding:12px 25px;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart,.confetti{
+position:absolute;
+}
+
+.heart{
+animation:up 5s linear infinite;
+}
+
+@keyframes up{
+from{top:100vh;}
+to{top:-10vh;}
+}
+
+@keyframes pop{
+from{transform:scale(.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎂 Happy Birthday Ate Shan! 💗</h1>
+
+<p id="text"></p>
+
+<button onclick="surprise()">💌 Open Surprise</button>
+
+<button onclick="music()">🎵 Music</button>
+
+</div>
+
+
+<audio id="song" src="song.mp3"></audio>
+
+
+<script>
+
+let message="May your day be filled with happiness, love, and countless reasons to smile. Thank you for being an amazing person. You deserve all the beautiful things in life ✨";
+
+let i=0;
+
+function typing(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+
+typing();
+
+
+function surprise(){
+alert("You are a blessing, Ate Shan! 💗 Keep shining always ✨");
+}
+
+
+function music(){
+document.getElementById("song").play();
+}
+
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize="25px";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+
+},300);
+
+
+setInterval(()=>{
+
+let c=document.createElement("div");
+c.className="confetti";
+c.innerHTML="🎉";
+c.style.left=Math.random()*100+"%";
+c.style.top=Math.random()*100+"%";
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),2000);
+
+},500);
+
+</script>
+
+</body>
+</html>
