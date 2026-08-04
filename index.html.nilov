@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Happy 15th Birthday Ate Shaniah 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#ffd6e8,transparent 40%),
+    linear-gradient(135deg,#fff0f7,#ffc9df);
+
+    font-family:'Baloo 2',cursive;
+}
+
+
+/* moving background */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#ffffff55;
+    border-radius:50%;
+    animation:move 8s infinite alternate;
+}
+
+
+@keyframes move{
+
+from{
+    transform:translate(-120px,-100px);
+}
+
+to{
+    transform:translate(120px,100px);
+}
+
+}
+
+
+
+.card{
+
+position:relative;
+z-index:2;
+
+width:90%;
+max-width:550px;
+
+background:#ffffffdd;
+
+padding:35px;
+
+border-radius:35px;
+
+text-align:center;
+
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+
+animation:appear 1.5s;
+
+}
+
+
+
+@keyframes appear{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+h1{
+
+color:#ff4f91;
+font-size:38px;
+
+}
+
+
+
+h2{
+
+font-family:'Dancing Script',cursive;
+font-size:35px;
+color:#ff6fa8;
+
+}
+
+
+
+p{
+
+font-size:18px;
+line-height:1.8;
+color:#555;
+
+}
+
+
+
+button{
+
+margin-top:20px;
+
+background:#ff6fa8;
+
+border:none;
+
+color:white;
+
+padding:14px 35px;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-family:'Baloo 2',cursive;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+#message{
+
+max-height:350px;
+
+overflow-y:auto;
+
+text-align:left;
+
+white-space:pre-line;
+
+padding:10px;
+
+}
+
+
+
+.heart{
+
+position:absolute;
+
+animation:float 7s linear infinite;
+
+}
+
+
+
+@keyframes float{
+
+from{
+
+transform:translateY(100vh);
+
+}
+
+to{
+
+transform:translateY(-10vh);
+
+}
+
+}
+
+
+
+.signature{
+
+text-align:center;
+
+font-size:30px;
+
+margin-top:20px;
+
+color:#e63946;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+
+<div id="start">
+
+
+<h1>
+🎀 HAPPY 15TH BIRTHDAY! 🎀
+</h1>
+
+
+<h2>
+Hello, Ate Shaniah!
+</h2>
+
+
+<p>
+I prepared something special for you.
+</p>
+
+
+<button onclick="startLetter()">
+Open Letter 💗
+</button>
+
+
+</div>
+
+
+
+<div id="letter" class="hidden">
+
+
+<h2>
+Dear Ate Shaniah,
+</h2>
+
+
+<p id="message"></p>
+
+
+<div class="signature">
+🕷️ 08
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+let text = `Happy 15th Birthday, Ate Shaniah!
+
+Today is a very special day because it celebrates the life of someone who means so much to me. I hope this little message reminds you of how loved, appreciated, and special you are. This is my simple way of showing how thankful I am to have someone like you in my life.
+
+Ate Shaniah, I want you to know how grateful I am for you. Thank you for being such a wonderful person who brings happiness, comfort, and warmth to the people around you. Your kindness, your beautiful heart, and the way you care for others are some of the things that make you truly special.
+
+Mahal na mahal kita sobra, Ate Shaniah. You are not just someone I call my ate, but someone who has become an important part of my life. I am thankful for every memory we have shared, for every laugh, every conversation, and every moment that made our bond even more meaningful.
+
+I miss you so much, Ate Shaniah, especially our bonding moments together. I miss the times when we could spend time with each other, share stories, laugh about simple things, and create memories that I will always treasure.
+
+As you celebrate your 15th birthday, I hope this new chapter brings you more happiness, success, and beautiful experiences. Continue chasing your dreams and becoming the amazing person you are meant to be.
+
+Please always be safe, Ate Shaniah. Take care of yourself, protect your heart, and always choose what makes you happy. I hope you are surrounded by people who appreciate you, support you, and remind you how valuable you are.
+
+Thank you for being you, Ate Shaniah. Thank you for the love, kindness, and memories you have given. I hope you never forget how much you are loved and how many people are happy to have you in their lives.
+
+Sana ma-enjoy mo ang birthday mo, Ate Shaniah. I hope this day brings you countless smiles, happiness, and memories that you will always cherish. Rest assured that you will always have someone who is always praying for your safety and well-being.
+
+I will always pray that you stay safe, happy, and blessed in everything you do.
+
+Once again, Happy 15th Birthday, Ate Shaniah! I love you so much.
+
+Keep shining, keep smiling, and always remember that you will always have a special place in my heart.`;
+
+
+let i=0;
+
+
+function startLetter(){
+
+document.getElementById("start")
+.classList.add("hidden");
+
+
+document.getElementById("letter")
+.classList.remove("hidden");
+
+
+typing();
+
+}
+
+
+
+function typing(){
+
+if(i < text.length){
+
+document.getElementById("message")
+.innerHTML += text.charAt(i);
+
+
+i++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+
+
+setInterval(()=>{
+
+
+let h=document.createElement("div");
+
+
+h.className="heart";
+
+h.innerHTML="🩷";
+
+
+h.style.left=Math.random()*100+"%";
+
+h.style.fontSize="25px";
+
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},7000);
+
+
+
+},500);
+
+
+
+</script>
+
+
+</body>
+  </html>
